@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialHub Platform Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header Bar -->
+    <header class="header-bar">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <h1>SocialHub Platform</h1>
+      </div>
+      <button class="theme-toggle-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light Mode</button>
+    </header>
+
+    <!-- Dashboard Grid -->
+    <main class="dashboard-grid">
+
+      <!-- Task 1: Tweet Feed & Notifications -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon">📣</span>
+            <span>Tweet Feed</span>
+          </div>
+          <span class="time-badge">Task 1</span>
+        </div>
+        <div class="input-group">
+          <label>Tweet Content</label>
+          <input type="text" id="tweetContent" placeholder="Include 'cricket' or 'science' for popups...">
+        </div>
+        <button class="btn-primary" onclick="postTweet()">Publish Tweet</button>
+        <label class="checkbox-container">
+          <input type="checkbox" id="notifToggle" checked>
+          <span>Enable Native Browser Popups</span>
+        </label>
+        <div id="tweetAlert" class="alert-box"></div>
+      </div>
+
+      <!-- Task 2: Audio Tweet -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon">🎙️</span>
+            <span>Audio Tweet</span>
+          </div>
+          <span class="time-badge">2PM - 7PM IST</span>
+        </div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="audioEmail" placeholder="user@example.com">
+        </div>
+        <button class="btn-primary btn-secondary" onclick="requestAudioOtp()">Request Upload OTP</button>
+        <div class="input-group" style="margin-top: 10px;">
+          <label>OTP & Audio File (&lt; 100MB / 5 Min)</label>
+          <input type="text" id="audioOtp" placeholder="Enter OTP">
+          <input type="file" id="audioFile" accept="audio/*">
+        </div>
+        <button class="btn-primary" onclick="uploadAudio()">Upload Audio Tweet</button>
+        <div id="audioAlert" class="alert-box"></div>
+      </div>
+
+      <!-- Task 3: Password Recovery -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon">🔑</span>
+            <span>Password Recovery</span>
+          </div>
+          <span class="time-badge">1 Request/Day</span>
+        </div>
+        <div class="input-group">
+          <label>Email or Phone Number</label>
+          <input type="text" id="resetIdentifier" placeholder="Email or mobile number">
+        </div>
+        <button class="btn-primary" onclick="resetPassword()">Generate Letter Password</button>
+        <div id="resetAlert" class="alert-box"></div>
+      </div>
+
+      <!-- Task 4: Subscriptions -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon">💳</span>
+            <span>Subscription Tiers</span>
+          </div>
+          <span class="time-badge">10AM - 11AM IST</span>
+        </div>
+        <div class="input-group">
+          <label>Select Membership Tier</label>
+          <select id="planSelect">
+            <option value="Bronze">Bronze (₹100/mo - 3 tweets)</option>
+            <option value="Silver">Silver (₹300/mo - 5 tweets)</option>
+            <option value="Gold">Gold (₹1000/mo - Unlimited)</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="upgradePlan()">Upgrade & Checkout</button>
+        <div id="planAlert" class="alert-box"></div>
+      </div>
+
+      <!-- Task 5: Multi-Language Switcher -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon">🌐</span>
+            <span>Language Switcher</span>
+          </div>
+          <span class="time-badge">OTP Guarded</span>
+        </div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="langEmail" placeholder="user@example.com">
+        </div>
+        <div class="input-group">
+          <label>Target Language</label>
+          <select id="langSelect">
+            <option value="English">English</option>
+            <option value="Spanish">Spanish</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Portuguese">Portuguese</option>
+            <option value="Chinese">Chinese</option>
+            <option value="French">French (Email OTP)</option>
+          </select>
+        </div>
+        <button class="btn-primary btn-secondary" onclick="requestLangOtp()">Request Switching OTP</button>
+        <div class="input-group" style="margin-top: 10px;">
+          <input type="text" id="langOtp" placeholder="Enter OTP">
+        </div>
+        <button class="btn-primary" onclick="verifyLanguage()">Verify & Switch</button>
+        <div id="langAlert" class="alert-box"></div>
+      </div>
+
+      <!-- Task 6: Session Device History -->
+      <div class="card full-width">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon">🖥️</span>
+            <span>Session Tracking & Device History</span>
+          </div>
+          <span class="time-badge">Mobile: 10AM - 1PM IST</span>
+        </div>
+        <div class="input-group">
+          <label>Chrome Email OTP (Leave blank for initial login)</label>
+          <input type="text" id="loginOtp" placeholder="Enter OTP if Chrome security demands it">
+        </div>
+        <button class="btn-primary" onclick="loginUser()">Authenticate Session</button>
+        <div id="loginAlert" class="alert-box"></div>
+        <pre id="historyOutput">Login history logs will render here upon authentication...</pre>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
